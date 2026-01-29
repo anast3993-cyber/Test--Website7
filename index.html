@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beltacolor — Производство мебельных эмалевых фасадов</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <style>
+        /* Общие стили и переменные */
+        :root {
+            --bg-cream: #FDF5E6;
+            --bg-beige: #F5F5DC;
+            --accent-gold: #D4AF37;
+            --text-dark: #4A3F35;
+            --white: #FFFFFF;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--white);
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 35px;
+            background-color: var(--text-dark);
+            color: var(--white);
+            border-radius: 50px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: var(--transition);
+            border: 2px solid transparent;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: transparent;
+            border-color: var(--text-dark);
+            color: var(--text-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        /* Навигация */
+        nav {
+            position: sticky;
+            top: 0;
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            padding: 20px 0;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--text-dark);
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            font-weight: 500;
+            font-size: 14px;
+            text-transform: uppercase;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-gold);
+        }
+
+        /* Главный экран */
+        .hero {
+            height: 90vh;
+            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), 
+                        url('https://images.unsplash.com/photo-1556912177-c54030639a6d?auto=format&fit=crop&q=80&w=2070') no-repeat center center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+        }
+
+        .hero-content h1 {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            margin-bottom: 20px;
+            animation: fadeInDown 1s ease;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            font-weight: 300;
+            animation: fadeInUp 1s ease 0.2s;
+            animation-fill-mode: both;
+        }
+
+        /* О компании */
+        .about {
+            padding: 100px 0;
+            background-color: var(--bg-cream);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background: var(--accent-gold);
+            margin: 15px auto 0;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-text p {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+
+        .about-image img {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 20px 20px 0 var(--bg-beige);
+        }
+
+        /* Превью фасадов */
+        .facades {
+            padding: 100px 0;
+        }
+
+        .facade-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .facade-card {
+            background: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: var(--transition);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .facade-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+
+        .facade-img {
+            height: 300px;
+            overflow: hidden;
+        }
+
+        .facade-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .facade-card:hover .facade-img img {
+            scale: 1.1;
+        }
+
+        .facade-info {
+            padding: 25px;
+            text-align: center;
+        }
+
+        .facade-info h3 {
+            margin-bottom: 10px;
+            font-size: 1.4rem;
+        }
+
+        /* Контакты */
+        .contacts {
+            padding: 100px 0;
+            background-color: var(--bg-beige);
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .contact-info-box {
+            background: var(--white);
+            padding: 40px;
+            border-radius: 15px;
+        }
+
+        .info-item {
+            margin-bottom: 25px;
+        }
+
+        .info-item h4 {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            color: var(--accent-gold);
+            margin-bottom: 5px;
+        }
+
+        .info-item p {
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        /* Анимации */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none; /* Для полноценного сайта тут нужно бургер-меню */
+            }
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+            .about-image {
+                order: -1;
+            }
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Навигация -->
+    <nav>
+        <div class="container nav-container">
+            <a href="#" class="logo">BELTACOLOR</a>
+            <ul class="nav-links">
+                <li><a href="#home">Главная</a></li>
+                <li><a href="#about">О компании</a></li>
+                <li><a href="#catalog">Коллекции</a></li>
+                <li><a href="#contacts">Контакты</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Главный раздел -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Искусство цвета в каждой детали</h1>
+                <p>Премиальные эмалевые фасады для вашей мебели. Безупречное покрытие и долговечность.</p>
+                <a href="#catalog" class="btn">Смотреть каталог</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- О компании -->
+    <section class="about" id="about">
+        <div class="container">
+            <h2 class="section-title">Наша история</h2>
+            <div class="about-grid">
+                <div class="about-text">
+                    <p>Компания <strong>Beltacolor</strong> начала свой путь как небольшая малярная мастерская, объединенная страстью к идеальным поверхностям. Сегодня мы — современное производство, специализирующееся на создании высококачественных фасадов в эмали.</p>
+                    <p>Мы используем передовые технологии покраски и лучшие европейские материалы, чтобы каждый элемент мебели в вашем доме выглядел роскошно и служил десятилетиями.</p>
+                    <p>Наш подход — это сочетание промышленной точности и ручного контроля качества на каждом этапе полировки.</p>
+                </div>
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&q=80&w=1000" alt="Наше производство">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Предпросмотр фасадов -->
+    <section class="facades" id="catalog">
+        <div class="container">
+            <h2 class="section-title">Фирменные фасады</h2>
+            <div class="facade-grid">
+                <!-- Фасад 1 -->
+                <div class="facade-card">
+                    <div class="facade-img">
+                        <img src="https://images.unsplash.com/photo-1595428774223-ef52624120d2?auto=format&fit=crop&q=80&w=600" alt="Матовая эмаль">
+                    </div>
+                    <div class="facade-info">
+                        <h3>Матовый Шёлк</h3>
+                        <p>Глубокое матовое покрытие с эффектом софт-тач.</p>
+                    </div>
+                </div>
+                <!-- Фасад 2 -->
+                <div class="facade-card">
+                    <div class="facade-img">
+                        <img src="https://images.unsplash.com/photo-1533090161767-e6ffed986c88?auto=format&fit=crop&q=80&w=600" alt="Глянцевый фасад">
+                    </div>
+                    <div class="facade-info">
+                        <h3>Зеркальный Глянец</h3>
+                        <p>Идеально ровная поверхность с высокой степенью отражения.</p>
+                    </div>
+                </div>
+                <!-- Фасад 3 -->
+                <div class="facade-card">
+                    <div class="facade-img">
+                        <img src="https://images.unsplash.com/photo-1600585152220-90363fe7e115?auto=format&fit=crop&q=80&w=600" alt="Фрезерованный фасад">
+                    </div>
+                    <div class="facade-info">
+                        <h3>Классическая Фреза</h3>
+                        <p>Элегантные линии и безупречная прокраска углов.</p>
+                    </div>
+                </div>
+                <!-- Фасад 4 -->
+                <div class="facade-card">
+                    <div class="facade-img">
+                        <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&q=80&w=600" alt="Мебель в интерьере">
+                    </div>
+                    <div class="facade-info">
+                        <h3>Индивидуальный RAL</h3>
+                        <p>Более 2000 оттенков для реализации любых идей.</p>
+                    </div>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 50px;">
+                <a href="#contacts" class="btn">Запросить прайс-лист</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Контакты -->
+    <section class="contacts" id="contacts">
+        <div class="container">
+            <h2 class="section-title">Свяжитесь с нами</h2>
+            <div class="contact-container">
+                <div class="contact-info-box">
+                    <div class="info-item">
+                        <h4>Наш адрес</h4>
+                        <p>г. Москва, ул. Промышленная, д. 12, стр. 3</p>
+                    </div>
+                    <div class="info-item">
+                        <h4>Часы работы</h4>
+                        <p>Пн — Пт: 09:00 - 18:00<br>Сб: 10:00 - 15:00</p>
+                    </div>
+                    <div class="info-item">
+                        <h4>Телефон</h4>
+                        <p>+7 (999) 123-45-67</p>
+                    </div>
+                    <div class="info-item">
+                        <h4>Email</h4>
+                        <p>info@beltacolor.ru</p>
+                    </div>
+                </div>
+                <div class="contact-map">
+                    <!-- Заглушка для карты. Здесь можно вставить iframe от Яндекс или Google карт -->
+                    <div style="width: 100%; height: 100%; min-height: 300px; background: #e0e0e0; border-radius: 15px; display: flex; align-items: center; justify-content: center; color: #777;">
+                        <p>Интерактивная карта</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer style="padding: 40px 0; text-align: center; background: var(--text-dark); color: var(--bg-cream);">
+        <p>&copy; 2024 Beltacolor. Все права защищены. Качество, проверенное временем.</p>
+    </footer>
+
+</body>
+</html>
