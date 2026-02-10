@@ -54,8 +54,9 @@
 
         .btn {
             display: inline-block;
-            padding: 15px 35px;
-            background-color: var(--text-dark);
+            padding: 10px 20px;
+            background: linear-gradient(45deg, #696969, #808080, #A9A9A9, #696969);
+            background-size: 300% 300%;
             color: var(--white);
             border-radius: 50px;
             font-weight: 600;
@@ -64,14 +65,28 @@
             transition: var(--transition);
             border: 2px solid transparent;
             cursor: pointer;
+            animation: shimmer 3s ease infinite;
+            box-shadow: 0 0 20px rgba(105, 105, 105, 0.5), 0 0 40px rgba(105, 105, 105, 0.3);
         }
 
         .btn:hover {
-            background-color: transparent;
-            border-color: var(--text-dark);
-            color: var(--text-dark);
+            background: linear-gradient(45deg, #808080, #A9A9A9, #C0C0C0, #808080);
+            background-size: 300% 300%;
             transform: translateY(-3px);
-            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            box-shadow: 0 0 30px rgba(128, 128, 128, 0.8), 0 0 60px rgba(128, 128, 128, 0.5), 0 10px 20px rgba(0,0,0,0.1);
+            animation: shimmer 1.5s ease infinite;
+        }
+
+        @keyframes shimmer {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
         }
 
         /* Навигация */
@@ -117,13 +132,13 @@
         /* Главный экран */
         .hero {
             height: 90vh;
-            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), 
-                        url('https://images.unsplash.com/photo-1556912177-c54030639a6d?auto=format&fit=crop&q=80&w=2070') no-repeat center center/cover;
+            background: linear-gradient(rgba(255,255,255,0.4), rgba(245,245,220,0.5), rgba(210,180,140,0.3)), 
+                        url('lotus-design-n-print-RwXneIyqxAw-unsplash.jpg') no-repeat center center/cover;
             display: flex;
             align-items: center;
             justify-content: center;
             text-align: center;
-            color: var(--white);
+            color: var(--text-dark);
         }
 
         .hero-content h1 {
@@ -133,11 +148,17 @@
         }
 
         .hero-content p {
-            font-size: 1.2rem;
+            font-size: 1.5rem;
             margin-bottom: 30px;
-            font-weight: 300;
+            font-weight: 600;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3), 0 0 20px rgba(255,255,255,0.5);
             animation: fadeInUp 1s ease 0.2s;
             animation-fill-mode: both;
+            background: rgba(255,255,255,0.15);
+            padding: 15px 30px;
+            border-radius: 10px;
+            backdrop-filter: blur(5px);
+            border: 2px solid rgba(255,255,255,0.3);
         }
 
         /* О компании */
@@ -191,6 +212,12 @@
             gap: 30px;
         }
 
+        .facade-grid .facade-card:last-child {
+            grid-column: 1 / -1;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
         .facade-card {
             background: var(--white);
             border-radius: 15px;
@@ -234,6 +261,73 @@
         .contacts {
             padding: 100px 0;
             background-color: var(--bg-beige);
+        }
+
+        /* Отзывы клиентов */
+        .reviews {
+            padding: 100px 0;
+            background-color: var(--white);
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .review-card {
+            background: var(--bg-cream);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: var(--transition);
+        }
+
+        .review-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+
+        .review-stars {
+            color: var(--accent-gold);
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        .review-text {
+            font-style: italic;
+            margin-bottom: 20px;
+            line-height: 1.8;
+            color: var(--text-dark);
+        }
+
+        .review-author {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .review-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, var(--accent-gold), #FFD700);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .review-name {
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .review-date {
+            font-size: 0.85rem;
+            color: #888;
         }
 
         .contact-container {
@@ -302,6 +396,7 @@
                 <li><a href="#home">Главная</a></li>
                 <li><a href="#about">О компании</a></li>
                 <li><a href="#catalog">Коллекции</a></li>
+                <li><a href="#reviews">Отзывы</a></li>
                 <li><a href="#contacts">Контакты</a></li>
             </ul>
         </div>
@@ -329,7 +424,7 @@
                     <p>Наш подход — это сочетание промышленной точности и ручного контроля качества на каждом этапе полировки.</p>
                 </div>
                 <div class="about-image">
-                    <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&q=80&w=1000" alt="Наше производство">
+                    <img src="woodworking-equipment-furniture-manufacture-workshop_93675-153236.jpg" alt="Наше производство">
                 </div>
             </div>
         </div>
@@ -343,7 +438,7 @@
                 <!-- Фасад 1 -->
                 <div class="facade-card">
                     <div class="facade-img">
-                        <img src="https://images.unsplash.com/photo-1595428774223-ef52624120d2?auto=format&fit=crop&q=80&w=600" alt="Матовая эмаль">
+                        <img src="Матовый шелк.jpeg" alt="Матовая эмаль">
                     </div>
                     <div class="facade-info">
                         <h3>Матовый Шёлк</h3>
@@ -353,7 +448,7 @@
                 <!-- Фасад 2 -->
                 <div class="facade-card">
                     <div class="facade-img">
-                        <img src="https://images.unsplash.com/photo-1533090161767-e6ffed986c88?auto=format&fit=crop&q=80&w=600" alt="Глянцевый фасад">
+                        <img src="Зеркальный глянец.jpg" alt="Глянцевый фасад">
                     </div>
                     <div class="facade-info">
                         <h3>Зеркальный Глянец</h3>
@@ -363,7 +458,7 @@
                 <!-- Фасад 3 -->
                 <div class="facade-card">
                     <div class="facade-img">
-                        <img src="https://images.unsplash.com/photo-1600585152220-90363fe7e115?auto=format&fit=crop&q=80&w=600" alt="Фрезерованный фасад">
+                        <img src="Классическая фреза.jpg" alt="Фрезерованный фасад">
                     </div>
                     <div class="facade-info">
                         <h3>Классическая Фреза</h3>
@@ -387,6 +482,51 @@
         </div>
     </section>
 
+    <!-- Отзывы клиентов -->
+    <section class="reviews" id="reviews">
+        <div class="container">
+            <h2 class="section-title">Отзывы клиентов</h2>
+            <div class="reviews-grid">
+                <!-- Отзыв 1 -->
+                <div class="review-card">
+                    <div class="review-stars">★★★★★</div>
+                    <p class="review-text">"Заказывал кухонные фасады в матовой эмали. Качество превзошло все ожидания! Поверхность идеально гладкая, цвет ровный и насыщенный. Рекомендую всем!"</p>
+                    <div class="review-author">
+                        <div class="review-avatar">АК</div>
+                        <div>
+                            <div class="review-name">Алексей Козлов</div>
+                            <div class="review-date">Январь 2024</div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Отзыв 2 -->
+                <div class="review-card">
+                    <div class="review-stars">★★★★★</div>
+                    <p class="review-text">"Делали ремонт в квартире и выбрали фасады Beltacolor. Глянцевое покрытие просто великолепное! Никаких царапин, легко моется. Спасибо за профессионализм!"</p>
+                    <div class="review-author">
+                        <div class="review-avatar">МС</div>
+                        <div>
+                            <div class="review-name">Мария Соколова</div>
+                            <div class="review-date">Декабрь 2023</div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Отзыв 3 -->
+                <div class="review-card">
+                    <div class="review-stars">★★★★★</div>
+                    <p class="review-text">"Заказал фасады с фрезеровкой под индивидуальный проект. Выполнено безупречно! Все углы прокрашены идеально. Буду обращаться ещё!"</p>
+                    <div class="review-author">
+                        <div class="review-avatar">ДП</div>
+                        <div>
+                            <div class="review-name">Дмитрий Петров</div>
+                            <div class="review-date">Ноябрь 2023</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- Контакты -->
     <section class="contacts" id="contacts">
         <div class="container">
@@ -395,7 +535,7 @@
                 <div class="contact-info-box">
                     <div class="info-item">
                         <h4>Наш адрес</h4>
-                        <p>г. Москва, ул. Промышленная, д. 12, стр. 3</p>
+                        <p>г. Москва, Колокольников переулок, д. 2</p>
                     </div>
                     <div class="info-item">
                         <h4>Часы работы</h4>
@@ -403,17 +543,30 @@
                     </div>
                     <div class="info-item">
                         <h4>Телефон</h4>
-                        <p>+7 (999) 123-45-67</p>
+                        <p>+7 916-293-34-56</p>
                     </div>
                     <div class="info-item">
                         <h4>Email</h4>
-                        <p>info@beltacolor.ru</p>
+                        <p>beltacolor@mail.ru</p>
                     </div>
                 </div>
                 <div class="contact-map">
-                    <!-- Заглушка для карты. Здесь можно вставить iframe от Яндекс или Google карт -->
-                    <div style="width: 100%; height: 100%; min-height: 300px; background: #e0e0e0; border-radius: 15px; display: flex; align-items: center; justify-content: center; color: #777;">
-                        <p>Интерактивная карта</p>
+                    <div style="width: 100%; height: 100%; min-height: 300px; background: linear-gradient(135deg, #f5f5dc 0%, #e8e8d0 100%); border-radius: 15px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; padding: 30px;">
+                        <p style="color: #4A3F35; font-size: 1.2rem; font-weight: 600; margin-bottom: 10px;">Открыть навигатор</p>
+                        <div style="display: flex; gap: 20px; flex-wrap: wrap; justify-content: center;">
+                            <a href="https://yandex.ru/maps/?text=Москва, Колокольников переулок, д. 2" target="_blank" style="display: inline-flex; align-items: center; gap: 10px; padding: 15px 30px; background: linear-gradient(45deg, #FFCC00, #FFD700); color: #333; border-radius: 50px; font-weight: 600; text-decoration: none; transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(255, 204, 0, 0.3);">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" fill="#333"/>
+                                </svg>
+                                Яндекс.Навигатор
+                            </a>
+                            <a href="https://2gis.ru/moscow/search/Колокольников%20переулок%202" target="_blank" style="display: inline-flex; align-items: center; gap: 10px; padding: 15px 30px; background: linear-gradient(45deg, #FF6B35, #FF8C42); color: #fff; border-radius: 50px; font-weight: 600; text-decoration: none; transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(255, 107, 53, 0.3);">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" fill="#fff"/>
+                                </svg>
+                                2ГИС
+                            </a>
+                        </div>
                     </div>
                 </div>
             </div>
